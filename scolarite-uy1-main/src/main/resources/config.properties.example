@@ -1,0 +1,11 @@
+# Configuration de connexion MySQL — Scolarité UY1
+# Copier ce fichier en config.properties et renseigner vos identifiants.
+# config.properties est ignoré par git (voir .gitignore).
+
+# Valeurs par défaut alignées sur docker-compose.yml.
+# Si vous utilisez votre propre MySQL, adaptez user/password.
+db.host=localhost
+db.port=3307
+db.name=scolarite_uy1
+db.user=scolarite
+db.password=scolarite

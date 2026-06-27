@@ -1,0 +1,27 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: scolarite-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: scolarite_uy1
+      MYSQL_USER: scolarite
+      MYSQL_PASSWORD: scolarite
+    ports:
+      # Hôte 3307 → conteneur 3306 : évite tout conflit avec un MySQL déjà présent sur 3306.
+      - "3307:3306"
+    volumes:
+      # Scripts d'initialisation — exécutés une seule fois, à la création du volume,
+      # dans l'ordre alphabétique (schema avant seed).
+      - ./src/main/resources/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./src/main/resources/db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  mysql-data:

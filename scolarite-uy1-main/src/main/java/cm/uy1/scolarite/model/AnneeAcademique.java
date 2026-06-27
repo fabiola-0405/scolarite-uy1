@@ -1,0 +1,16 @@
+package cm.uy1.scolarite.model;
+
+public class AnneeAcademique {
+    private int id;
+    private String libelle;
+
+    public AnneeAcademique() {}
+    public AnneeAcademique(int id, String libelle) { this.id = id; this.libelle = libelle; }
+
+    public int getId()             { return id; }
+    public void setId(int id)      { this.id = id; }
+    public String getLibelle()     { return libelle; }
+    public void setLibelle(String l) { this.libelle = l; }
+
+    @Override public String toString() { return libelle; }
+}
